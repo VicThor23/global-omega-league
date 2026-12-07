@@ -169,6 +169,8 @@ section.texto > p, .pasos { margin: 0; max-width: 75ch; }
 .faq details:first-child { border-top: 0; }
 .faq summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
 .faq details p { margin: 0 0 12px; color: var(--muted); max-width: 75ch; }
+.arriba { position: fixed; right: 16px; bottom: 16px; z-index: 7; background: var(--accent); color: var(--surface); text-decoration: none; font-weight: 600; font-size: .9rem; padding: 12px 16px; border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,.25); }
+.arriba:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 section.creditos { padding: 18px 16px; font-size: .82rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
 section.creditos p { margin: 0; }
 section.creditos a { color: inherit; }
@@ -191,13 +193,13 @@ section.creditos a { color: inherit; }
 </head>
 <body>
 <header class="bar"><div class="wrap">
-  <a class="marca" href="#T1"><img src="logos/logo_gol.png" alt=""><h1>Global Omega League<small>Football Manager 27 database</small></h1></a>
+  <a class="marca" href="#pyramid" title="Back to the pyramid"><img src="logos/logo_gol.png" alt=""><h1>Global Omega League<small>Football Manager 27 database</small></h1></a>
   <div class="buscar">
     <input type="search" id="buscar" placeholder="Search a club or city" autocomplete="off" aria-label="Search a club or city">
     <div class="resultados" id="resultados" hidden></div>
   </div>
   <select id="pais" aria-label="Filter by country"><option value="">All countries</option></select>
-  <nav class="enlaces" aria-label="Sections"><a href="#competitions">League</a><a href="#olympus">Olympus Cup</a><a href="#cups">Club cups</a><a href="#youth">Youth</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a class="dl" href="#download">Download</a></nav>
+  <nav class="enlaces" aria-label="Sections"><a href="#pyramid">Pyramid</a><a href="#competitions">League</a><a href="#olympus">Olympus Cup</a><a href="#cups">Club cups</a><a href="#youth">Youth</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a class="dl" href="#download">Download</a></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -206,7 +208,7 @@ section.creditos a { color: inherit; }
     <span style="--c:var(--world)">World</span><span style="--c:var(--eu)">Europe</span><span style="--c:var(--af)">Africa</span>
     <span style="--c:var(--am)">America</span><span style="--c:var(--as)">Asia &amp; Oceania</span>
   </div>
-  <section class="caja piramide" id="piramide" aria-label="12-tier pyramid"><p>Loading 511 leagues…</p></section>
+  <section class="caja piramide" id="pyramid" aria-label="12-tier pyramid"><p>Loading 511 leagues…</p></section>
   <section class="caja liga" id="liga" aria-live="polite"></section>
 
   <section class="caja comps" id="competitions">
@@ -333,6 +335,7 @@ section.creditos a { color: inherit; }
     <p>Club names follow the FM27 Real Names Fix.</p>
   </section>
 </div></main>
+<a class="arriba" id="arriba" href="#pyramid" hidden>↑ Pyramid</a>
 
 <script>
 const $ = (s) => document.querySelector(s);
@@ -379,7 +382,7 @@ function pintarPiramide(actual) {
     const casillas = ls.map((l) => `<button class="casilla" style="--c:var(${contDe(l)[1]})" data-id="${esc(l.id)}" title="${esc(l.nombre)}" aria-label="${esc(l.nombre)}" aria-current="${l.id === actual}">${t <= 3 ? esc(l.zona) : ""}</button>`).join("");
     filas.push(`<div class="nivel"><div class="etq"><img src="${emblema(t)}" alt=""><span>T${t} · ${NIVEL[t]}<small>${ls.length} ${ls.length === 1 ? "league" : "leagues"}</small></span></div><div class="casillas">${casillas}</div></div>`);
   }
-  $("#piramide").innerHTML = filas.join("");
+  $("#pyramid").innerHTML = filas.join("");
 }
 
 function fila(c, i, liga) {
@@ -427,8 +430,9 @@ function pintarPais(p) {
 
 function irA() {
   let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ""; }
-  if (["competitions", "olympus", "cups", "youth", "rules", "download", "faq"].includes(h)) {  // secciones de texto: no cambian la liga, solo bajan
+  if (["pyramid", "competitions", "olympus", "cups", "youth", "rules", "download", "faq"].includes(h)) {  // secciones: no cambian la liga, solo mueven
     if (!$("#liga").innerHTML) pintarLiga(POR_ID["T1"]);
+    if (h === "pyramid") { scrollTo(0, 0); return; }
     document.documentElement.style.setProperty("--cab", $("header.bar").offsetHeight + 8 + "px");
     $("#" + h).scrollIntoView({ block: "start" }); return;
   }
@@ -442,7 +446,7 @@ function irALiga(id) {  // pone la liga y baja hasta ella, por debajo de la cabe
   document.documentElement.style.setProperty("--cab", $("header.bar").offsetHeight + 8 + "px");
   $("#liga").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
 }
-$("#piramide").addEventListener("click", (e) => {
+$("#pyramid").addEventListener("click", (e) => {
   const b = e.target.closest(".casilla"); if (b) irALiga(b.dataset.id);
 });
 $("#pais").addEventListener("change", (e) => { location.hash = e.target.value ? "country:" + e.target.value : "T1"; });
@@ -460,6 +464,12 @@ $("#resultados").addEventListener("click", (e) => {
 });
 document.addEventListener("click", (e) => { if (!e.target.closest(".buscar")) $("#resultados").hidden = true; });
 window.addEventListener("hashchange", irA);
+document.addEventListener("click", (e) => {  // pulsar otra vez el enlace de la sección en la que estás: vuelve a ir
+  const a = e.target.closest('a[href^="#"]');
+  if (a && a.getAttribute("href") === location.hash) { e.preventDefault(); irA(); }
+});
+const vigia = new IntersectionObserver(([v]) => { $("#arriba").hidden = v.isIntersecting || v.boundingClientRect.top > 0; });
+vigia.observe($("#pyramid"));
 
 // --- competiciones (site/competiciones.json) ---
 function euros(n) {
@@ -522,7 +532,7 @@ function pintarJuveniles(j) {
 
 (async () => {
   try { LIGAS = await (await fetch("ligas.json")).json(); }
-  catch { $("#piramide").innerHTML = "<p>Could not load the leagues.</p>"; return; }
+  catch { $("#pyramid").innerHTML = "<p>Could not load the leagues.</p>"; return; }
   LIGAS.forEach((l) => { POR_ID[l.id] = l; l.clubs.forEach((c) => CLUBS.push({ ...c, liga: l.id, q: plano(c.n + " " + c.c) })); });
   const paises = [...new Set(CLUBS.map((c) => c.p))].sort((a, b) => a.localeCompare(b));
   $("#pais").insertAdjacentHTML("beforeend", paises.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join(""));
