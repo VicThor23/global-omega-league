@@ -6,6 +6,16 @@
 <title>Global Omega League</title>
 <meta name="description" content="Every club in the world in one 12-tier pyramid: 511 leagues, 10,220 clubs. A Football Manager 27 database.">
 <link rel="icon" href="logos/logo_gol.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Global Omega League">
+<meta property="og:title" content="Global Omega League: every club in the world in one pyramid">
+<meta property="og:description" content="Every club in the world in one 12-tier pyramid: 511 leagues, 10,220 clubs. A Football Manager 27 database.">
+<meta property="og:url" content="https://victhor23.github.io/global-omega-league/">
+<meta property="og:image" content="https://victhor23.github.io/global-omega-league/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="869">
+<meta property="og:image:alt" content="The 12-tier GOL pyramid: 511 leagues coloured by continent">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Color+Emoji&display=swap">
 <style>
@@ -142,6 +152,22 @@ section.comps h2, section.creditos h2 { font-family: var(--display); font-size: 
 .tniv td, .tniv th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .tniv td + td, .tniv th + th { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .tniv th { font: 500 .66rem var(--body); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); vertical-align: bottom; }
+.enlaces { display: flex; gap: 4px; flex-wrap: wrap; }
+.enlaces a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .86rem; padding: 8px 10px; border-radius: 8px; }
+.enlaces a:hover, .enlaces a:focus-visible { background: var(--soft); }
+.enlaces a.dl { background: var(--accent); color: var(--surface); }
+#rules, #download, #faq { scroll-margin-top: var(--cab, 70px); }
+section.texto { padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
+section.texto h2 { font-family: var(--display); font-size: 1.6rem; margin: 0; }
+section.texto > p, .pasos { margin: 0; max-width: 75ch; }
+.pasos { padding-left: 22px; display: flex; flex-direction: column; gap: 8px; }
+.pasos code, .tarjeta code, .faq code { font: 500 .8rem var(--mono); background: var(--soft); padding: 1px 5px; border-radius: 4px; overflow-wrap: anywhere; }
+.pronto { color: var(--added); font-weight: 600; }
+.faq { display: flex; flex-direction: column; }
+.faq details { border-top: 1px solid var(--line); }
+.faq details:first-child { border-top: 0; }
+.faq summary { cursor: pointer; font-weight: 600; padding: 10px 0; }
+.faq details p { margin: 0 0 12px; color: var(--muted); max-width: 75ch; }
 section.creditos { padding: 18px 16px; font-size: .82rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
 section.creditos p { margin: 0; }
 section.creditos a { color: inherit; }
@@ -150,7 +176,7 @@ section.creditos a { color: inherit; }
   .casillas { justify-content: flex-start; }
   .ocultable { display: none; }
   .liga-cab > img { width: 52px; height: 52px; }
-  select { flex: 1 1 100%; }
+  select { flex: 1 1 140px; }
   td, th { padding-inline: 6px; }
   .fila { grid-template-columns: minmax(0, 1fr) auto; }
   .fila .bar { grid-column: 1 / -1; grid-row: 2; }
@@ -167,6 +193,7 @@ section.creditos a { color: inherit; }
     <div class="resultados" id="resultados" hidden></div>
   </div>
   <select id="pais" aria-label="Filter by country"><option value="">All countries</option></select>
+  <nav class="enlaces" aria-label="Sections"><a href="#rules">Rules</a><a href="#faq">FAQ</a><a class="dl" href="#download">Download</a></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -223,6 +250,76 @@ section.creditos a { color: inherit; }
     <div class="bloque" id="juveniles"><h3><img src="logos/emblema_01.png" alt="">Youth</h3>
       <p>Every club has its own U21 and U18 teams, with a youth grant every season (larger for smaller clubs). The youth teams play their own 12-tier pyramid, with one group for each senior league, on weekdays so young players can also play for the first team at the weekend.</p>
       <div id="juv"></div></div>
+  </section>
+
+  <section class="caja comps" id="rules">
+    <h2>Money and rules</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_01.png" alt="">TV money</h3>
+        <p>Every club in a tier gets the same TV money, and each tier gets half of the tier above.</p>
+        <table class="tniv"><thead><tr><th>Tier</th><th>Per club</th></tr></thead><tbody><tr><td>T1 · Immortal</td><td>€250M</td></tr><tr><td>T2 · Titan</td><td>€125M</td></tr><tr><td>T3 · Legend</td><td>€62.5M</td></tr><tr><td>T4 · Hero</td><td>€31.3M</td></tr><tr><td>T5 · Valiant</td><td>€15.6M</td></tr><tr><td>T6 · Vanguard</td><td>€7.8M</td></tr><tr><td>T7 · Crown D1</td><td>€3.9M</td></tr><tr><td>T8 · Crown D2</td><td>€1.95M</td></tr><tr><td>T9 · Regional D1</td><td>€980K</td></tr><tr><td>T10 · Regional D2</td><td>€490K</td></tr><tr><td>T11 · Local D1</td><td>€245K</td></tr><tr><td>T12 · Local D2</td><td>€122K</td></tr></tbody></table>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_04.png" alt="">Prize money</h3>
+        <p>Paid by final league position.</p>
+        <ul>
+          <li>Tiers 1–6: 10% of the TV money is shared out by position, so the champion takes the most and an average club gets its TV money back.</li>
+          <li>Tiers 7–12: a bonus on top of the TV money. The champion gets from 50% (Tier 7) to 100% (Tier 12) of its TV money again, 1/20 less for each place below.</li>
+          <li>Going up always pays: a champion earns less than an average club of the tier above.</li>
+          <li>No parachute payments.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_07.png" alt="">Wages and transfers</h3>
+        <ul>
+          <li>Tiers 1–6: wages are capped as a share of income, as in League One and League Two. Tiers 7–12: no wage control.</li>
+          <li>Two transfer windows in every tier: summer (July to September) and winter (January).</li>
+          <li>No work permits and no foreign player limits.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_10.png" alt="">On the pitch</h3>
+        <ul>
+          <li>League: five substitutions in three windows from a bench of 11. Cups: five from a bench of 12.</li>
+          <li>Cup bookings stay in their cup. League yellow cards ban at 5, 10, 15…; the Olympus Cup at 2, 4, 6…; the club cups at 4, 6, 8…</li>
+          <li>Goal-line technology and VAR in every competition.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="caja texto" id="download">
+    <h2>Download and install</h2>
+    <p>GOL 1.0 comes as one zip with the database, the names file, the graphics and these instructions. Download it from FM Scout or FM Site: <span class="pronto">links coming with the release</span>.</p>
+    <ol class="pasos">
+      <li><b>Database.</b> Copy <code>GOL_V1_0.fmf</code> to <code>Documents\Sports Interactive\Football Manager 27\editor data\</code> (create the <code>editor data</code> folder if it does not exist).</li>
+      <li><b>Names (required).</b> Copy <code>wsl.lnc</code> to <code>&lt;FM27 folder&gt;\shared\data\database\db\2700\lnc\all\</code>. On Steam: right-click Football Manager 27 › Manage › Browse local files. Without this file the competitions and the created stadiums lose their names.</li>
+      <li><b>Graphics.</b> Copy the <code>GOL</code> and <code>GOL_escudos</code> folders to <code>Documents\Sports Interactive\Football Manager 27\graphics\</code>, then clear the cache and reload the skin in Preferences. Real club logos are not included: get the TCM27 megapack from <a href="https://www.tcmlogos.com/">TCMLogos.com</a>.</li>
+      <li><b>New game.</b> Start a new career, choose <code>GOL_V1_0</code> in the database selection and pick <b>Andorra</b> as the playable nation: every GOL league is there. Load as many tiers as you like.</li>
+    </ol>
+  </section>
+
+  <section class="caja texto" id="faq">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details><summary>Why does it take so long to start and to process each day?</summary>
+        <p>GOL is a very large database: 511 leagues and 10,220 clubs, plus their U21 and U18 teams. Starting a new game takes a long time, and so does processing each day. That is expected: the game runs fine, it just needs time.</p></details>
+      <details><summary>Do I have to load all 12 tiers?</summary>
+        <p>No. Load as many as you like. Leagues you do not load still exist, and their clubs keep playing the cups.</p></details>
+      <details><summary>Why do I pick Andorra?</summary>
+        <p>Every GOL league is set up under Andorra, so that is the nation to choose when you start a new career.</p></details>
+      <details><summary>Where are the B teams and reserve sides?</summary>
+        <p>Still in the game with their players, but not in the pyramid: every place in it goes to a different club, so it can hold as many clubs as possible.</p></details>
+      <details><summary>What happened to the real leagues and continental cups?</summary>
+        <p>All FM27 club competitions (domestic leagues and cups, continental cups, the Club World Cup) are removed. International football stays: World Cup, Euros, Copa América, AFCON, Asian Cup, Nations League and the youth tournaments. Women's competitions are removed to keep the game lighter.</p></details>
+      <details><summary>What are the “Created” and “Added” clubs?</summary>
+        <p>Where a country runs out of FM27 clubs, GOL fills the gap: 30 real clubs that are not in the game (“Added”) and 741 new clubs (“Created”), each with its own name, crest, kits and stadium.</p></details>
+      <details><summary>How do I uninstall it?</summary>
+        <p>Delete <code>GOL_V1_0.fmf</code>, <code>wsl.lnc</code> and the <code>GOL</code> and <code>GOL_escudos</code> graphics folders. Remove <code>wsl.lnc</code> and the <code>GOL</code> folder before playing a standard FM27 game: they also rename and re-badge the Andorran top division and change the nation flags.</p></details>
+      <details><summary>I found a bug. Where do I report it?</summary>
+        <p>In the comments of the GOL thread on FM Scout or FM Site. Every report helps.</p></details>
+    </div>
   </section>
 
   <section class="caja creditos">
@@ -326,6 +423,11 @@ function pintarPais(p) {
 
 function irA() {
   let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ""; }
+  if (["rules", "download", "faq"].includes(h)) {  // secciones de texto: no cambian la liga, solo bajan
+    if (!$("#liga").innerHTML) pintarLiga(POR_ID["T1"]);
+    document.documentElement.style.setProperty("--cab", $("header.bar").offsetHeight + 8 + "px");
+    $("#" + h).scrollIntoView({ block: "start" }); return;
+  }
   if (h.startsWith("country:")) { const p = h.slice(8); $("#pais").value = p; pintarPais(p); return; }
   $("#pais").value = "";
   pintarLiga(POR_ID[h] || POR_ID["T1"]);
