@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Omega League</title>
+<meta name="description" content="Every club in the world in one 12-tier pyramid: 511 leagues, 10,220 clubs. A Football Manager 27 database.">
+<link rel="icon" href="logos/logo_gol.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Color+Emoji&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --bg: #f3f5f2; --surface: #ffffff; --ink: #16201a; --muted: #5b6960; --line: #dbe2dc; --soft: #e8eee9;
+  --accent: #1f6b45; --added: #8a5a00;
+  --eu: #2d5fa8; --af: #c0721f; --am: #b0303a; --as: #2b8a7e; --world: #6a4fb0;
+  --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, monospace;
+  --flag: "Noto Color Emoji", "Segoe UI Emoji", "Apple Color Emoji", sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101512; --surface: #18201b; --ink: #e7eee9; --muted: #98a79e; --line: #29342d; --soft: #212a24;
+  --accent: #4fbf83; --added: #e0b25a; --eu: #6b9be6; --af: #e5a259; --am: #e06a72; --as: #5cc4b6; --world: #a58ef0;
+  color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101512; --surface: #18201b; --ink: #e7eee9; --muted: #98a79e; --line: #29342d; --soft: #212a24;
+  --accent: #4fbf83; --added: #e0b25a; --eu: #6b9be6; --af: #e5a259; --am: #e06a72; --as: #5cc4b6; --world: #a58ef0;
+  color-scheme: dark }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--body); }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+.wrap { padding-inline: 16px; max-width: 1180px; margin: 0 auto; }
+header.bar { position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 1px solid var(--line); }
+header.bar .wrap { padding-block: 10px; display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; }
+.marca { display: flex; gap: 10px; align-items: center; margin-right: auto; text-decoration: none; color: inherit; }
+.marca img { width: 40px; height: 40px; }
+h1 { font-family: var(--display); font-size: 1.7rem; margin: 0; line-height: 1; }
+h1 small { display: block; font: 500 .72rem var(--body); color: var(--muted); }
+.buscar { position: relative; flex: 1 1 220px; max-width: 360px; }
+input, select { width: 100%; font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; }
+select { flex: 0 1 200px; width: auto; min-width: 0; }
+.resultados { position: absolute; inset: calc(100% + 4px) 0 auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; max-height: 340px; overflow-y: auto; z-index: 6; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.resultados button { display: flex; width: 100%; gap: 8px; align-items: center; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 8px 10px; color: var(--ink); font: inherit; cursor: pointer; }
+.resultados button:hover, .resultados button:focus-visible { background: var(--soft); outline: none; }
+.resultados small { color: var(--muted); }
+main .wrap { padding-block: 18px 48px; display: flex; flex-direction: column; gap: 22px; }
+.intro { margin: 0; color: var(--muted); max-width: 70ch; }
+.leyenda { display: flex; gap: 14px; flex-wrap: wrap; font-size: .78rem; color: var(--muted); }
+.leyenda span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; background: var(--c); vertical-align: -1px; }
+.caja { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; }
+.piramide { padding: 14px; display: flex; flex-direction: column; gap: 6px; }
+.nivel { display: grid; grid-template-columns: 128px 1fr; gap: 10px; align-items: center; }
+.nivel .etq { display: flex; gap: 6px; align-items: center; font-family: var(--display); font-size: 1rem; line-height: 1.05; }
+.nivel .etq img { width: 22px; height: 22px; }
+.nivel .etq small { display: block; font-family: var(--mono); font-size: .66rem; color: var(--muted); }
+.casillas { display: flex; flex-wrap: wrap; gap: 3px; justify-content: center; min-width: 0; }
+.casilla { width: 16px; height: 16px; border-radius: 3px; border: 0; padding: 0; background: var(--c); cursor: pointer; opacity: .78; }
+.nivel:nth-child(-n+3) .casilla { width: auto; height: 22px; padding: 0 10px; color: #fff; font: 600 .74rem var(--body); opacity: .9; }
+.casilla:hover, .casilla:focus-visible, .casilla[aria-current=true] { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
+.liga { overflow: hidden; scroll-margin-top: var(--cab, 70px); }
+.tabla { overflow-x: auto; }
+.liga-cab { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: center; border-top: 4px solid var(--c); }
+.liga-cab > img { width: 72px; height: 72px; flex: none; }
+.liga-cab .txt { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.liga-cab h2 { font-family: var(--display); font-size: 1.7rem; margin: 0; line-height: 1.05; text-wrap: balance; }
+.meta { font-size: .82rem; color: var(--muted); display: flex; gap: 4px 14px; flex-wrap: wrap; }
+.nav { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; font-size: .8rem; }
+.nav b { color: var(--muted); font-weight: 500; margin-right: 2px; }
+.nav a { text-decoration: none; color: var(--ink); background: var(--soft); padding: 3px 9px; border-radius: 999px; }
+.nav a:hover { background: var(--line); }
+table { width: 100%; border-collapse: collapse; font-size: .88rem; table-layout: auto; }
+th { text-align: left; font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 500; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+td { padding: 6px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+td.pos { font-family: var(--mono); color: var(--muted); width: 2.2em; font-variant-numeric: tabular-nums; }
+td.esc { width: 40px; padding-right: 0; }
+.escudo { width: 30px; height: 30px; max-width: none; display: block; object-fit: contain; }
+.prov { width: 30px; height: 30px; border-radius: 50% 50% 46% 46% / 40% 40% 60% 60%; display: grid; place-items: center; font: 700 .62rem var(--body); letter-spacing: .02em; color: #fff; background: var(--k1); border: 2px solid var(--k2); }
+.flag { font-family: var(--flag); font-size: 1.15rem; line-height: 1; }
+img.flag { width: 22px; height: 15px; object-fit: cover; vertical-align: -2px; border-radius: 2px; }
+.club, .ciudad, .estadio, .liga td a { overflow-wrap: anywhere; }
+.club { font-weight: 600; }
+.club .apodo { display: block; font-weight: 400; font-size: .75rem; color: var(--muted); }
+.tag { display: inline-block; font-size: .62rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; border: 1px solid; border-radius: 999px; padding: 0 6px; margin-left: 6px; vertical-align: 1px; }
+.tag.created { color: var(--accent); }
+.tag.added { color: var(--added); }
+.ciudad, .pais, .estadio { color: var(--muted); }
+.liga td a { color: inherit; }
+.vacio { padding: 18px 16px; color: var(--muted); margin: 0; }
+section.comps { padding: 18px 16px; display: flex; flex-direction: column; gap: 14px; }
+section.comps h2, section.creditos h2 { font-family: var(--display); font-size: 1.6rem; margin: 0; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.tarjeta { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+.tarjeta h3 { margin: 0; display: flex; gap: 8px; align-items: center; font-family: var(--display); font-size: 1.25rem; }
+.tarjeta h3 img { width: 36px; height: 36px; }
+.tarjeta p, .tarjeta ul { margin: 0; color: var(--muted); font-size: .86rem; }
+.tarjeta ul { padding-left: 18px; }
+.cifras { display: flex; gap: 6px 14px; flex-wrap: wrap; font-family: var(--mono); font-size: .76rem; }
+.bloque { border: 1px solid var(--line); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.bloque > h3 { margin: 0; display: flex; gap: 10px; align-items: center; font-family: var(--display); font-size: 1.45rem; }
+.bloque > h3 img { width: 44px; height: 44px; }
+.bloque > p { margin: 0; color: var(--muted); font-size: .86rem; max-width: 75ch; }
+.bloque h4 { margin: 4px 0 0; font: 600 .72rem var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.embudo { display: flex; flex-direction: column; gap: 3px; }
+.fila { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) minmax(0, 12em); gap: 2px 10px; align-items: center; font-size: .8rem; }
+.fila .rot { overflow-wrap: anywhere; }
+.fila .rot small { color: var(--muted); }
+.fila .bar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.fila .bar i { display: block; height: 14px; border-radius: 3px; background: var(--c, var(--world)); width: calc((100% - 10em) * var(--k)); min-width: 4px; flex: none; }
+.fila .bar b { font: 500 .74rem var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.fila .bar .ent { font-size: .66rem; font-weight: 600; color: var(--accent); white-space: nowrap; }
+.fila .eur { font: 500 .72rem var(--mono); color: var(--muted); text-align: right; white-space: nowrap; }
+.sep { font: 600 .68rem var(--body); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 6px; margin-top: 4px; }
+.cuadro { overflow-x: auto; padding-bottom: 6px; }
+.cuadro .cols { display: flex; gap: 22px; min-width: max-content; }
+.cuadro .col { display: flex; flex-direction: column; min-width: 128px; }
+.cuadro .col > header { font-size: .72rem; font-weight: 600; margin-bottom: 6px; }
+.cuadro .col > header small { display: block; font: 500 .66rem var(--mono); color: var(--muted); }
+.cuadro .cruces { display: flex; flex-direction: column; justify-content: space-around; flex: 1; gap: 6px; }
+.cruce { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); font-size: .72rem; color: var(--muted); position: relative; }
+.cruce span { display: block; padding: 3px 8px; }
+.cruce span + span { border-top: 1px solid var(--line); }
+.col:not(:last-child) .cruce::after { content: ""; position: absolute; left: 100%; top: 50%; width: 22px; border-top: 1px solid var(--line); }
+.cruce.final { border-color: var(--c, var(--accent)); color: var(--ink); }
+.nota { font-size: .72rem; color: var(--muted); margin: 0; }
+.pestanas { display: flex; gap: 6px; flex-wrap: wrap; }
+.pestanas button { display: flex; gap: 6px; align-items: center; font: 600 .82rem var(--body); color: var(--ink); background: var(--soft); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px 4px 4px; cursor: pointer; }
+.pestanas button img { width: 26px; height: 26px; }
+.pestanas button[aria-selected=true] { background: var(--surface); border-color: var(--ink); }
+.grupos { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.grupo { border: 1px solid var(--line); border-radius: 6px; font-size: .72rem; overflow: hidden; }
+.grupo b { display: block; padding: 3px 8px; background: var(--soft); }
+.grupo span { display: block; padding: 2px 8px; color: var(--muted); border-top: 1px solid var(--line); }
+.grupo span:nth-of-type(-n+2) { color: var(--ink); box-shadow: inset 3px 0 var(--accent); }
+.flujo { display: flex; flex-wrap: wrap; gap: 6px; align-items: stretch; }
+.flujo div { flex: 1 1 140px; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font-size: .78rem; }
+.flujo div b { display: block; font-size: .84rem; }
+.flujo div small { color: var(--muted); }
+.tniv { width: 100%; border-collapse: collapse; font-size: .8rem; }
+.tniv td, .tniv th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
+.tniv td + td, .tniv th + th { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.tniv th { font: 500 .66rem var(--body); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); vertical-align: bottom; }
+section.creditos { padding: 18px 16px; font-size: .82rem; color: var(--muted); display: flex; flex-direction: column; gap: 8px; }
+section.creditos p { margin: 0; }
+section.creditos a { color: inherit; }
+@media (max-width: 640px) {
+  .nivel { grid-template-columns: 1fr; gap: 4px; }
+  .casillas { justify-content: flex-start; }
+  .ocultable { display: none; }
+  .liga-cab > img { width: 52px; height: 52px; }
+  select { flex: 1 1 100%; }
+  td, th { padding-inline: 6px; }
+  .fila { grid-template-columns: minmax(0, 1fr) auto; }
+  .fila .bar { grid-column: 1 / -1; grid-row: 2; }
+  .tniv td, .tniv th { padding-inline: 4px; }
+  .tniv { font-size: .74rem; }
+}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="marca" href="#T1"><img src="logos/logo_gol.png" alt=""><h1>Global Omega League<small>Football Manager 27 database</small></h1></a>
+  <div class="buscar">
+    <input type="search" id="buscar" placeholder="Search a club or city" autocomplete="off" aria-label="Search a club or city">
+    <div class="resultados" id="resultados" hidden></div>
+  </div>
+  <select id="pais" aria-label="Filter by country"><option value="">All countries</option></select>
+</div></header>
+
+<main><div class="wrap">
+  <p class="intro">Every club in the world in one pyramid: 12 tiers, 511 leagues of 20 clubs, 10,220 clubs from four continents. Click a league to see its clubs, or search for yours.</p>
+  <div class="leyenda">
+    <span style="--c:var(--world)">World</span><span style="--c:var(--eu)">Europe</span><span style="--c:var(--af)">Africa</span>
+    <span style="--c:var(--am)">America</span><span style="--c:var(--as)">Asia &amp; Oceania</span>
+  </div>
+  <section class="caja piramide" id="piramide" aria-label="12-tier pyramid"><p>Loading 511 leagues…</p></section>
+  <section class="caja liga" id="liga" aria-live="polite"></section>
+
+  <section class="caja comps" id="competitions">
+    <h2>Competitions</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3><img src="logos/logo_gol.png" alt="">League</h3>
+        <p>511 leagues of 20 clubs, home and away: 38 matchdays on Saturdays and Sundays.</p>
+        <ul>
+          <li>Level on points: head-to-head, goal difference, goals scored, then fair play.</li>
+          <li>The top 2 of each league go up (top 3 where a league has a single feeder).</li>
+          <li>The next 4 play a play-off; the winner meets a fixed club from the league above over two legs.</li>
+          <li>Relegation by position, to the league of your own zone.</li>
+          <li>Tier 1 has no promotion; Tier 12 has no relegation.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/super_cup.png" alt="">Super Cup</h3>
+        <p>The Tier 1 champion against the Olympus Cup winner, one week before the league starts.</p>
+        <ul>
+          <li>One match at the GOL Stadium on 5 August, with extra time and penalties.</li>
+          <li>If one club wins both, the Tier 1 runner-up takes the other place.</li>
+          <li>First played in season 2. Trophy only, no prize money.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/logo_gol.png" alt="">GOL Stadium</h3>
+        <p>Andorra la Vella, Andorra. The biggest stadium Football Manager allows, home of every senior final, one final per day:</p>
+        <ul>
+          <li>Super Cup · 5 August</li>
+          <li>Delta Cup · 25 April</li>
+          <li>Gamma Cup · 2 May</li>
+          <li>Beta Cup · 9 May</li>
+          <li>Alpha Cup · 16 May</li>
+          <li>Olympus Cup · 23 May</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bloque" id="olympus"><h3><img src="logos/olympus_cup.png" alt="">Olympus Cup</h3>
+      <p>All 10,220 clubs, one champion. Single-leg ties with extra time and penalties; the lower-tier club plays at home until the Round of 32, then the draw decides; the final is at the GOL Stadium. Tiers 7–12 play a qualifier in each of the 32 macroregions (Tiers 11–12 from round 1, 9–10 from round 2, 7–8 from round 3); Tiers 6 to 1 join round by round. Cup ties come before league matches. Same prize money for every club in a round; the loser takes 10%.</p>
+      <p class="nota">Loading…</p></div>
+    <div class="bloque" id="copas"><h3><img src="logos/alpha_cup.png" alt="" id="copa-logo">Club cups</h3>
+      <p>Four global cups of 256 clubs, qualified by final league position. Single-leg knockout down to 32 clubs, then 8 groups of 4 (single round-robin, top 2 advance), then round of 16 to a final at the GOL Stadium. In every cup, five substitutions from a bench of 12.</p>
+      <div class="pestanas" role="tablist" aria-label="Club cups"></div><div id="copa"></div></div>
+    <div class="bloque" id="juveniles"><h3><img src="logos/emblema_01.png" alt="">Youth</h3>
+      <p>Every club has its own U21 and U18 teams, with a youth grant every season (larger for smaller clubs). The youth teams play their own 12-tier pyramid, with one group for each senior league, on weekdays so young players can also play for the first team at the weekend.</p>
+      <div id="juv"></div></div>
+  </section>
+
+  <section class="caja creditos">
+    <h2>Credits</h2>
+    <p>Crests of created clubs: symbols from <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0) by andymeneely, badges, carl-olsen, caro-asercion, cathelineau, delapouite, lorc, pierre-leducq, rihlsul, sbed, skoll, sparker and various artists. Fonts under the SIL Open Font License: Alfa Slab One, Bungee, Cinzel, Graduate, Kaushan Script, Noto Kufi Arabic, Noto Serif, Oswald.</p>
+    <p>Real club logos: TCM27 megapack by <a href="https://www.tcmlogos.com/">TCMLogos.com</a>, shown here with their permission, scaled down for this website only. <a href="https://www.tcmlogos.com/">TCMLogos.com</a> is the only place to download the megapack. Five crests that are not in the megapack come from Wikipedia; we do not own the rights to them. Club logos are trademarks and/or copyright of their respective clubs.</p>
+    <p>Club names follow the FM27 Real Names Fix.</p>
+  </section>
+</div></main>
+
+<script>
+const $ = (s) => document.querySelector(s);
+const CONT = { EU: ["Europe", "--eu"], AF: ["Africa", "--af"], AM: ["America", "--am"], AS: ["Asia & Oceania", "--as"], "": ["World", "--world"] };
+const NIVEL = { 1: "Immortal", 2: "Titan", 3: "Legend", 4: "Hero", 5: "Valiant", 6: "Vanguard", 7: "Crown D1", 8: "Crown D2", 9: "Regional D1", 10: "Regional D2", 11: "Local D1", 12: "Local D2" };
+const BANDERA_PNG = { xc: "logos/bandera_xc.png", xz: "logos/bandera_xz.png" };
+let LIGAS = [], POR_ID = {}, CLUBS = [];
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (m) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[m]);
+const contDe = (l) => CONT[l.cont] || CONT[""];
+const plano = (s) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();  // búsqueda sin acentos
+const emblema = (t) => `logos/emblema_${String(t).padStart(2, "0")}.png`;
+
+function bandera(cc, pais) {
+  if (BANDERA_PNG[cc]) return `<img class="flag" src="${BANDERA_PNG[cc]}" alt="${esc(pais)}" title="${esc(pais)}">`;
+  let e = "🏳️";
+  if (cc && cc.startsWith("gb-")) e = "🏴" + [...("gb" + cc.slice(3))].map((ch) => String.fromCodePoint(0xE0000 + ch.charCodeAt(0))).join("") + "\u{E007F}";
+  else if (cc) e = [...cc.toUpperCase()].map((ch) => String.fromCodePoint(0x1F1E6 + ch.charCodeAt(0) - 65)).join("");
+  return `<span class="flag" role="img" aria-label="${esc(pais)}" title="${esc(pais)}">${e}</span>`;
+}
+
+// escudo provisional: iniciales sobre los colores del club o un color fijo por id
+function iniciales(n) {
+  const w = n.replace(/[^\p{L}\p{N} ]/gu, " ").split(/\s+/).filter((x) => x && !/^(FC|CF|SC|AC|CD|SD|CA|FK|SK|AFC|CLUB|DE|DEL|LA|EL|THE)$/i.test(x));
+  return (w.length ? w.slice(0, 3).map((x) => x[0]) : [n[0] || "?"]).join("").toUpperCase();
+}
+function provisional(c) {
+  let h = 0; for (const ch of c.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const [k1, k2] = c.k || [`hsl(${h % 360} 45% 38%)`, `hsl(${(h >> 9) % 360} 30% 82%)`];
+  return `<span class="prov" style="--k1:${esc(k1)};--k2:${esc(k2)}" aria-hidden="true">${esc(iniciales(c.n))}</span>`;
+}
+function escudo(c) {
+  const prov = provisional(c);
+  if (!c.s) return prov;
+  return `<img class="escudo" src="${esc(c.s)}" alt="" loading="lazy" width="30" height="30" onerror="this.replaceWith(document.createRange().createContextualFragment(this.dataset.p))" data-p="${esc(prov)}">`;
+}
+const etiqueta = (c) => c.x === 1 ? '<span class="tag created" title="Created for the GOL">Created</span>'
+  : c.x === 2 ? '<span class="tag added" title="Real club added to FM27 for the GOL">Added</span>' : "";
+
+function pintarPiramide(actual) {
+  const filas = [];
+  for (let t = 1; t <= 12; t++) {
+    const ls = LIGAS.filter((l) => l.t === t);
+    const casillas = ls.map((l) => `<button class="casilla" style="--c:var(${contDe(l)[1]})" data-id="${esc(l.id)}" title="${esc(l.nombre)}" aria-label="${esc(l.nombre)}" aria-current="${l.id === actual}">${t <= 3 ? esc(l.zona) : ""}</button>`).join("");
+    filas.push(`<div class="nivel"><div class="etq"><img src="${emblema(t)}" alt=""><span>T${t} · ${NIVEL[t]}<small>${ls.length} ${ls.length === 1 ? "league" : "leagues"}</small></span></div><div class="casillas">${casillas}</div></div>`);
+  }
+  $("#piramide").innerHTML = filas.join("");
+}
+
+function fila(c, i, liga) {
+  return `<tr>
+    <td class="pos">${i + 1}</td>
+    <td class="esc">${escudo(c)}</td>
+    ${liga ? "" : `<td>${bandera(c.b, c.p)}</td>`}
+    <td class="club">${esc(c.n)}${etiqueta(c)}${c.a ? `<span class="apodo">${esc(c.a)}</span>` : ""}</td>
+    ${liga ? `<td><a href="#${esc(liga.id)}">${esc(liga.nombre)}</a></td>` : ""}
+    <td class="ciudad${liga ? " ocultable" : ""}">${esc(c.c)}</td>
+    <td class="estadio ocultable">${esc(c.e)}</td>
+    ${liga ? "" : `<td class="pais ocultable">${esc(c.p)}</td>`}
+  </tr>`;
+}
+
+function pintarLiga(l) {
+  const [contNombre, contVar] = contDe(l);
+  const padre = l.padre ? `<b>Promotion to</b><a href="#${esc(l.padre)}">${esc(POR_ID[l.padre].nombre)}</a>` : "<b>Top of the pyramid</b>";
+  const hijos = l.hijos.length ? `<b>Relegation to</b>${l.hijos.map((h) => `<a href="#${esc(h)}">${esc(POR_ID[h].nombre)}</a>`).join("")}` : "<b>Bottom tier</b>";
+  const creados = l.clubs.filter((c) => c.x).length;
+  $("#liga").style.setProperty("--c", `var(${contVar})`);
+  $("#liga").innerHTML = `<div class="liga-cab">
+      <img src="${emblema(l.t)}" alt="">
+      <div class="txt"><h2>${esc(l.nombre)}</h2>
+      <div class="meta"><span>T${l.t} · ${NIVEL[l.t]}</span><span>${esc(l.zona)}</span>${l.zona === contNombre ? "" : `<span>${contNombre}</span>`}
+        <span>${l.clubs.length} clubs${creados ? ` · ${creados} created or added` : ""}</span></div>
+      <div class="nav">${padre}</div><div class="nav">${hijos}</div></div>
+    </div>
+    <div class="tabla"><table>
+      <thead><tr><th>#</th><th></th><th></th><th>Club</th><th>City</th><th class="ocultable">Stadium</th><th class="ocultable">Country</th></tr></thead>
+      <tbody>${l.clubs.map((c, i) => fila(c, i)).join("")}</tbody></table></div>`;
+  pintarPiramide(l.id);
+}
+
+function pintarPais(p) {
+  const cs = CLUBS.filter((c) => c.p === p).sort((a, b) => POR_ID[a.liga].t - POR_ID[b.liga].t || a.n.localeCompare(b.n));
+  $("#liga").style.setProperty("--c", "var(--accent)");
+  $("#liga").innerHTML = `<div class="liga-cab"><div class="txt"><h2>${esc(p)}</h2>
+      <div class="meta"><span>${cs.length} clubs</span><span>${new Set(cs.map((c) => c.liga)).size} leagues</span></div></div></div>
+    ${cs.length ? `<div class="tabla"><table>
+      <thead><tr><th>#</th><th></th><th>Club</th><th>League</th><th class="ocultable">City</th><th class="ocultable">Stadium</th></tr></thead>
+      <tbody>${cs.map((c, i) => fila(c, i, POR_ID[c.liga])).join("")}</tbody></table></div>` : '<p class="vacio">No clubs.</p>'}`;
+  pintarPiramide(null);
+}
+
+function irA() {
+  let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ""; }
+  if (h.startsWith("country:")) { const p = h.slice(8); $("#pais").value = p; pintarPais(p); return; }
+  $("#pais").value = "";
+  pintarLiga(POR_ID[h] || POR_ID["T1"]);
+}
+
+function irALiga(id) {  // pone la liga y baja hasta ella, por debajo de la cabecera fija
+  if (location.hash.slice(1) === id) irA(); else location.hash = id;
+  document.documentElement.style.setProperty("--cab", $("header.bar").offsetHeight + 8 + "px");
+  $("#liga").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+$("#piramide").addEventListener("click", (e) => {
+  const b = e.target.closest(".casilla"); if (b) irALiga(b.dataset.id);
+});
+$("#pais").addEventListener("change", (e) => { location.hash = e.target.value ? "country:" + e.target.value : "T1"; });
+$("#buscar").addEventListener("input", (e) => {
+  const q = plano(e.target.value.trim()), caja = $("#resultados");
+  if (q.length < 2) { caja.hidden = true; return; }
+  const hits = CLUBS.filter((c) => c.q.includes(q)).slice(0, 30);
+  caja.innerHTML = hits.length ? hits.map((c) => `<button data-id="${esc(c.liga)}">${escudo(c)}<span>${esc(c.n)}<br><small>${esc(c.c)} · ${esc(POR_ID[c.liga].nombre)}</small></span></button>`).join("")
+    : `<button disabled>No club matches “${esc(q)}”</button>`;
+  caja.hidden = false;
+});
+$("#resultados").addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-id]"); if (!b) return;
+  $("#resultados").hidden = true; $("#buscar").value = ""; irALiga(b.dataset.id);
+});
+document.addEventListener("click", (e) => { if (!e.target.closest(".buscar")) $("#resultados").hidden = true; });
+window.addEventListener("hashchange", irA);
+
+// --- competiciones (site/competiciones.json) ---
+function euros(n) {
+  if (!n) return "—";
+  if (n < 1e6) return "€" + +(n / 1e3).toFixed(n < 1e5 ? 1 : 0) + "K";
+  return "€" + (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M";
+}
+function embudo(rondas, color) {
+  const max = Math.sqrt(Math.max(...rondas.map((r) => r.clubs), 1));
+  let fase = rondas[0] && rondas[0].fase;
+  return `<div class="embudo" style="--c:${color}">${rondas.map((r) => {
+    const sep = r.fase !== fase ? `<div class="sep">${r.fase === "world" ? "World rounds" : ""}</div>` : "";
+    fase = r.fase;
+    return `${sep}<div class="fila"><span class="rot">${esc(r.nombre || r.id || "—")} <small>${esc(r.id)}</small></span>
+      <span class="bar"><i style="--k:${(Math.sqrt(r.clubs) / max).toFixed(3)}"></i><b>${r.clubs.toLocaleString("en")}</b>${r.entran.length ? `<span class="ent">+ ${esc(r.entran.join(", "))}</span>` : ""}</span>
+      <span class="eur">Win ${euros(r.gana)} · Lose ${euros(r.pierde)}</span></div>`;
+  }).join("")}</div>`;
+}
+function cuadro(rondas, color, nota) {
+  const cols = rondas.map((r, i) => {
+    const fin = i === rondas.length - 1;
+    const caja = `<div class="cruce${fin ? " final" : ""}"><span>—</span><span>—</span></div>`;
+    return `<div class="col"><header>${esc(r.nombre || r.id || "—")}${r.neutral ? " · GOL Stadium" : ""}${r.gana ? `<small>Win ${euros(r.gana)}</small>` : ""}</header>
+      <div class="cruces">${caja.repeat(Math.max(1, r.clubs / 2))}</div></div>`;
+  }).join("");
+  return `${nota ? `<p class="nota">${esc(nota)}</p>` : ""}<div class="cuadro" style="--c:${color}"><div class="cols">${cols}</div></div>`;
+}
+function pintarOlympus(o) {
+  const final = o.rondas.filter((r) => r.clubs <= 16);
+  $("#olympus .nota").outerHTML = `<h4>Every round · ${o.partidos.toLocaleString("en")} matches</h4>${embudo(o.rondas, "var(--world)")}<h4>From the last 16</h4>${cuadro(final, "var(--world)")}`;
+}
+function pintarCopa(copas, i) {
+  const k = copas[i];
+  $("#copas .pestanas").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", j === i));
+  $("#copa-logo").src = "logos/" + k.logo;
+  const g = k.grupos, letras = "ABCDEFGH".slice(0, g.grupos).split("");
+  const t = k.niveles.length > 1 ? `Tiers ${k.niveles[0]}–${k.niveles.at(-1)}` : `Tier ${k.niveles[0]}`;
+  $("#copa").innerHTML = `<h4>${esc(k.nombre)} · ${t} · ${k.clubs} clubs · ${k.partidos} matches</h4>
+    ${embudo(k.rondas, "var(--accent)")}
+    <h4>Group stage · top ${g.pasan} advance</h4>
+    <p class="nota">Win ${euros(g.victoria)} · Draw ${euros(g.empate)} · Loss ${euros(g.derrota)} per match · ${euros(g.bonus)} for reaching the last 16</p>
+    <div class="grupos">${letras.map((l) => `<div class="grupo"><b>Group ${l}</b>${"<span>—</span>".repeat(g.por_grupo)}</div>`).join("")}</div>
+    <h4>From the last 16</h4>${cuadro(k.finales, "var(--accent)")}`;
+}
+function pintarCopas(copas) {
+  $("#copas .pestanas").innerHTML = copas.map((k, i) => `<button role="tab" data-i="${i}" aria-selected="${i === 0}"><img src="logos/${esc(k.logo)}" alt="">${esc(k.nombre)}</button>`).join("");
+  $("#copas .pestanas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pintarCopa(copas, +b.dataset.i); });
+  pintarCopa(copas, 0);
+}
+function pintarJuveniles(j) {
+  $("#juv").innerHTML = `<div class="flujo">
+      <div><b>Season 1</b><small>each ${j.edades.join(" & ")} group has the youth teams of the clubs in its senior league</small></div>
+      <div><b>Single round-robin</b><small>19 matches, U21 on Mondays and U18 on Fridays</small></div>
+      <div><b>Up and down</b><small>the same direct places as the senior league, no play-offs; relegated teams go to the group of their zone</small></div>
+      <div><b>From season 2</b><small>youth teams climb and fall on their own, apart from the first team</small></div></div>
+    <p class="nota">Every group winner gets ${j.campeon_pct}% of its youth grant on top. Tiers 9–10 split in two (Europe &amp; Africa, America &amp; Asia) and Tiers 11–12 into one per continent; promotion and relegation stay inside each one.</p>
+    <div class="tabla"><table class="tniv"><thead><tr><th>Tier</th><th>Groups</th><th>Competitions</th><th>U21 grant</th><th>U18 grant</th></tr></thead>
+      <tbody>${j.niveles.map((n) => `<tr><td>T${n.t}<span class="ocultable"> · ${NIVEL[n.t]}</span></td><td>${n.ligas}</td><td>${n.competiciones}</td><td>${euros(n.u21)}</td><td>${euros(n.u18)}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
+(async () => {
+  try { LIGAS = await (await fetch("ligas.json")).json(); }
+  catch { $("#piramide").innerHTML = "<p>Could not load the leagues.</p>"; return; }
+  LIGAS.forEach((l) => { POR_ID[l.id] = l; l.clubs.forEach((c) => CLUBS.push({ ...c, liga: l.id, q: plano(c.n + " " + c.c) })); });
+  const paises = [...new Set(CLUBS.map((c) => c.p))].sort((a, b) => a.localeCompare(b));
+  $("#pais").insertAdjacentHTML("beforeend", paises.map((p) => `<option value="${esc(p)}">${esc(p)}</option>`).join(""));
+  irA();
+})();
+(async () => {
+  let c;
+  try { c = await (await fetch("competiciones.json")).json(); } catch { $("#olympus .nota").textContent = "Could not load the competitions."; return; }
+  pintarOlympus(c.olympus); pintarCopas(c.copas); pintarJuveniles(c.juveniles);
+})();
+</script>
+</body>
+</html>
