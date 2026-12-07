@@ -69,7 +69,7 @@ main .wrap { padding-block: 18px 48px; display: flex; flex-direction: column; ga
 .casilla { width: 16px; height: 16px; border-radius: 3px; border: 0; padding: 0; background: var(--c); cursor: pointer; opacity: .78; }
 .nivel:nth-child(-n+3) .casilla { width: auto; height: 22px; padding: 0 10px; color: #fff; font: 600 .74rem var(--body); opacity: .9; }
 .casilla:hover, .casilla:focus-visible, .casilla[aria-current=true] { opacity: 1; outline: 2px solid var(--ink); outline-offset: 1px; }
-.liga { overflow: hidden; scroll-margin-top: var(--cab, 70px); }
+.liga { overflow: hidden; }
 .tabla { overflow-x: auto; }
 .liga-cab { padding: 14px 16px; border-bottom: 1px solid var(--line); display: flex; gap: 14px; align-items: center; border-top: 4px solid var(--c); }
 .liga-cab > img { width: 72px; height: 72px; flex: none; }
@@ -152,11 +152,12 @@ section.comps h2, section.creditos h2 { font-family: var(--display); font-size: 
 .tniv td, .tniv th { padding: 4px 8px; border-bottom: 1px solid var(--line); text-align: left; }
 .tniv td + td, .tniv th + th { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; }
 .tniv th { font: 500 .66rem var(--body); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); vertical-align: bottom; }
-.enlaces { display: flex; gap: 4px; flex-wrap: wrap; }
+.enlaces { display: flex; gap: 4px; flex: 1 1 100%; overflow-x: auto; scrollbar-width: none; margin: 0 0 -6px -10px; }
+.enlaces a { white-space: nowrap; }
 .enlaces a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: .86rem; padding: 8px 10px; border-radius: 8px; }
 .enlaces a:hover, .enlaces a:focus-visible { background: var(--soft); }
-.enlaces a.dl { background: var(--accent); color: var(--surface); }
-#rules, #download, #faq { scroll-margin-top: var(--cab, 70px); }
+.enlaces a.dl { background: var(--accent); color: var(--surface); margin-left: auto; }
+html { scroll-padding-top: var(--cab, 110px); }  /* scroll-margin no vale en .liga (overflow: hidden) */
 section.texto { padding: 18px 16px; display: flex; flex-direction: column; gap: 12px; }
 section.texto h2 { font-family: var(--display); font-size: 1.6rem; margin: 0; }
 section.texto > p, .pasos { margin: 0; max-width: 75ch; }
@@ -176,7 +177,10 @@ section.creditos a { color: inherit; }
   .casillas { justify-content: flex-start; }
   .ocultable { display: none; }
   .liga-cab > img { width: 52px; height: 52px; }
-  select { flex: 1 1 140px; }
+  select { flex: 1 1 100%; }
+  header.bar { position: static; }  /* en móvil la cabecera de 3 filas taparía media pantalla */
+  .enlaces { flex-wrap: wrap; overflow: visible; }
+  html { scroll-padding-top: 8px; }
   td, th { padding-inline: 6px; }
   .fila { grid-template-columns: minmax(0, 1fr) auto; }
   .fila .bar { grid-column: 1 / -1; grid-row: 2; }
@@ -193,7 +197,7 @@ section.creditos a { color: inherit; }
     <div class="resultados" id="resultados" hidden></div>
   </div>
   <select id="pais" aria-label="Filter by country"><option value="">All countries</option></select>
-  <nav class="enlaces" aria-label="Sections"><a href="#rules">Rules</a><a href="#faq">FAQ</a><a class="dl" href="#download">Download</a></nav>
+  <nav class="enlaces" aria-label="Sections"><a href="#competitions">League</a><a href="#olympus">Olympus Cup</a><a href="#cups">Club cups</a><a href="#youth">Youth</a><a href="#rules">Rules</a><a href="#faq">FAQ</a><a class="dl" href="#download">Download</a></nav>
 </div></header>
 
 <main><div class="wrap">
@@ -244,10 +248,10 @@ section.creditos a { color: inherit; }
     <div class="bloque" id="olympus"><h3><img src="logos/olympus_cup.png" alt="">Olympus Cup</h3>
       <p>All 10,220 clubs, one champion. Single-leg ties with extra time and penalties; the lower-tier club plays at home until the Round of 32, then the draw decides; the final is at the GOL Stadium. Tiers 7–12 play a qualifier in each of the 32 macroregions (Tiers 11–12 from round 1, 9–10 from round 2, 7–8 from round 3); Tiers 6 to 1 join round by round. Cup ties come before league matches. Same prize money for every club in a round; the loser takes 10%.</p>
       <p class="nota">Loading…</p></div>
-    <div class="bloque" id="copas"><h3><img src="logos/alpha_cup.png" alt="" id="copa-logo">Club cups</h3>
+    <div class="bloque" id="cups"><h3><img src="logos/alpha_cup.png" alt="" id="copa-logo">Club cups</h3>
       <p>Four global cups of 256 clubs, qualified by final league position. Single-leg knockout down to 32 clubs, then 8 groups of 4 (single round-robin, top 2 advance), then round of 16 to a final at the GOL Stadium. In every cup, five substitutions from a bench of 12.</p>
       <div class="pestanas" role="tablist" aria-label="Club cups"></div><div id="copa"></div></div>
-    <div class="bloque" id="juveniles"><h3><img src="logos/emblema_01.png" alt="">Youth</h3>
+    <div class="bloque" id="youth"><h3><img src="logos/emblema_01.png" alt="">Youth</h3>
       <p>Every club has its own U21 and U18 teams, with a youth grant every season (larger for smaller clubs). The youth teams play their own 12-tier pyramid, with one group for each senior league, on weekdays so young players can also play for the first team at the weekend.</p>
       <div id="juv"></div></div>
   </section>
@@ -423,7 +427,7 @@ function pintarPais(p) {
 
 function irA() {
   let h; try { h = decodeURIComponent(location.hash.slice(1)); } catch { h = ""; }
-  if (["rules", "download", "faq"].includes(h)) {  // secciones de texto: no cambian la liga, solo bajan
+  if (["competitions", "olympus", "cups", "youth", "rules", "download", "faq"].includes(h)) {  // secciones de texto: no cambian la liga, solo bajan
     if (!$("#liga").innerHTML) pintarLiga(POR_ID["T1"]);
     document.documentElement.style.setProperty("--cab", $("header.bar").offsetHeight + 8 + "px");
     $("#" + h).scrollIntoView({ block: "start" }); return;
@@ -489,7 +493,7 @@ function pintarOlympus(o) {
 }
 function pintarCopa(copas, i) {
   const k = copas[i];
-  $("#copas .pestanas").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", j === i));
+  $("#cups .pestanas").querySelectorAll("button").forEach((b, j) => b.setAttribute("aria-selected", j === i));
   $("#copa-logo").src = "logos/" + k.logo;
   const g = k.grupos, letras = "ABCDEFGH".slice(0, g.grupos).split("");
   const t = k.niveles.length > 1 ? `Tiers ${k.niveles[0]}–${k.niveles.at(-1)}` : `Tier ${k.niveles[0]}`;
@@ -501,8 +505,8 @@ function pintarCopa(copas, i) {
     <h4>From the last 16</h4>${cuadro(k.finales, "var(--accent)")}`;
 }
 function pintarCopas(copas) {
-  $("#copas .pestanas").innerHTML = copas.map((k, i) => `<button role="tab" data-i="${i}" aria-selected="${i === 0}"><img src="logos/${esc(k.logo)}" alt="">${esc(k.nombre)}</button>`).join("");
-  $("#copas .pestanas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pintarCopa(copas, +b.dataset.i); });
+  $("#cups .pestanas").innerHTML = copas.map((k, i) => `<button role="tab" data-i="${i}" aria-selected="${i === 0}"><img src="logos/${esc(k.logo)}" alt="">${esc(k.nombre)}</button>`).join("");
+  $("#cups .pestanas").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pintarCopa(copas, +b.dataset.i); });
   pintarCopa(copas, 0);
 }
 function pintarJuveniles(j) {
