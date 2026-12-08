@@ -230,4 +230,4 @@ function pintarJuveniles(j) {
   try { c = await (await fetch("competiciones.json")).json(); } catch { $("#olympus .nota").textContent = L("Could not load the competitions.", "No se pudieron cargar las competiciones."); return; }
   pintarOlympus(c.olympus); pintarCopas(c.copas); pintarJuveniles(c.juveniles);
 })();
-$(".idioma").addEventListener("click", (e) => { e.currentTarget.hash = location.hash; });  // cambiar de idioma sin perder la liga
+$(".idioma").addEventListener("click", (e) => { const a = e.target.closest("a[href]"); if (a) a.hash = location.hash; });  // cambiar de idioma sin perder la liga
