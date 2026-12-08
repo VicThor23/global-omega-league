@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Global Omega League</title>
+<meta name="description" content="Todos los clubs del mundo en una pirámide de 12 niveles: 511 ligas, 10.220 clubs. Una base de datos para Football Manager 27.">
+<link rel="icon" href="logos/logo_gol.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Global Omega League">
+<meta property="og:title" content="Global Omega League: todos los clubs del mundo en una pirámide">
+<meta property="og:description" content="Todos los clubs del mundo en una pirámide de 12 niveles: 511 ligas, 10.220 clubs. Una base de datos para Football Manager 27.">
+<meta property="og:url" content="https://victhor23.github.io/global-omega-league/es.html">
+<meta property="og:image" content="https://victhor23.github.io/global-omega-league/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="869">
+<meta property="og:image:alt" content="La pirámide de 12 niveles de la GOL: 511 ligas coloreadas por continente">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" hreflang="en" href="https://victhor23.github.io/global-omega-league/">
+<link rel="alternate" hreflang="es" href="https://victhor23.github.io/global-omega-league/es.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Noto+Color+Emoji&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="bar"><div class="wrap">
+  <a class="marca" href="#pyramid" title="Volver a la pirámide"><img src="logos/logo_gol.png" alt=""><h1>Global Omega League<small>Base de datos para Football Manager 27</small></h1></a>
+  <div class="buscar">
+    <input type="search" id="buscar" placeholder="Busca un club o una ciudad" autocomplete="off" aria-label="Busca un club o una ciudad">
+    <div class="resultados" id="resultados" hidden></div>
+  </div>
+  <select id="pais" aria-label="Filtrar por país"><option value="">Todos los países</option></select>
+  <nav class="enlaces" aria-label="Secciones"><a href="#pyramid">Pirámide</a><a href="#competitions">Liga</a><a href="#olympus">Olympus Cup</a><a href="#cups">Copas de club</a><a href="#youth">Juveniles</a><a href="#rules">Reglas</a><a href="#faq">Preguntas</a><a class="dl" href="#download">Descarga</a><a class="idioma" href="./" hreflang="en" lang="en" title="English version">EN</a></nav>
+</div></header>
+
+<main><div class="wrap">
+  <p class="intro">Todos los clubs del mundo en una sola pirámide: 12 niveles, 511 ligas de 20 clubs, 10.220 clubs de cuatro continentes. Pulsa una liga para ver sus clubs, o busca el tuyo.</p>
+  <div class="leyenda">
+    <span style="--c:var(--world)">Mundo</span><span style="--c:var(--eu)">Europa</span><span style="--c:var(--af)">África</span>
+    <span style="--c:var(--am)">América</span><span style="--c:var(--as)">Asia y Oceanía</span>
+  </div>
+  <section class="caja piramide" id="pyramid" aria-label="Pirámide de 12 niveles"><p>Cargando 511 ligas…</p></section>
+  <section class="caja liga" id="liga" aria-live="polite"></section>
+
+  <section class="caja comps" id="competitions">
+    <h2>Competiciones</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3><img src="logos/logo_gol.png" alt="">Liga</h3>
+        <p>511 ligas de 20 clubs, a doble vuelta: 38 jornadas en sábado y domingo.</p>
+        <ul>
+          <li>A igualdad de puntos: enfrentamientos directos, diferencia de goles, goles a favor y, por último, juego limpio.</li>
+          <li>Suben los 2 primeros de cada liga (los 3 primeros si la liga de arriba solo tiene esa debajo).</li>
+          <li>Los 4 siguientes juegan una promoción; el ganador se mide a ida y vuelta con un club fijo de la liga de arriba.</li>
+          <li>Descenso por posición, a la liga de tu propia zona.</li>
+          <li>El nivel 1 no tiene ascenso; el nivel 12 no tiene descenso.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/super_cup.png" alt="">Super Cup</h3>
+        <p>El campeón del nivel 1 contra el ganador de la Olympus Cup, una semana antes de que empiece la liga.</p>
+        <ul>
+          <li>Partido único en el GOL Stadium el 5 de agosto, con prórroga y penaltis.</li>
+          <li>Si un club gana las dos, la otra plaza es para el subcampeón del nivel 1.</li>
+          <li>Se juega desde la temporada 2. Solo trofeo, sin premio en dinero.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/logo_gol.png" alt="">GOL Stadium</h3>
+        <p>Andorra la Vella, Andorra. El estadio más grande que permite Football Manager, sede de todas las finales absolutas, una final por día:</p>
+        <ul>
+          <li>Super Cup · 5 de agosto</li>
+          <li>Delta Cup · 25 de abril</li>
+          <li>Gamma Cup · 2 de mayo</li>
+          <li>Beta Cup · 9 de mayo</li>
+          <li>Alpha Cup · 16 de mayo</li>
+          <li>Olympus Cup · 23 de mayo</li>
+        </ul>
+      </div>
+    </div>
+    <div class="bloque" id="olympus"><h3><img src="logos/olympus_cup.png" alt="">Olympus Cup</h3>
+      <p>Los 10.220 clubs, un solo campeón. Eliminatorias a partido único con prórroga y penaltis; el club de nivel más bajo juega en casa hasta dieciseisavos y desde ahí decide el sorteo; la final es en el GOL Stadium. Los niveles 7–12 juegan una fase previa en cada una de las 32 macrorregiones (niveles 11–12 desde la ronda 1, 9–10 desde la ronda 2, 7–8 desde la ronda 3); los niveles 6 a 1 entran ronda a ronda. Los partidos de copa van antes que los de liga. Mismo premio para todos los clubs de una ronda; el que pierde se lleva el 10%.</p>
+      <p class="nota">Cargando…</p></div>
+    <div class="bloque" id="cups"><h3><img src="logos/alpha_cup.png" alt="" id="copa-logo">Copas de club</h3>
+      <p>Cuatro copas mundiales de 256 clubs, clasificados por su posición final en liga. Eliminatorias a partido único hasta quedar 32 clubs, después 8 grupos de 4 (una vuelta, pasan los 2 primeros) y de octavos a la final en el GOL Stadium. En todas las copas, cinco cambios con 12 suplentes.</p>
+      <div class="pestanas" role="tablist" aria-label="Copas de club"></div><div id="copa"></div></div>
+    <div class="bloque" id="youth"><h3><img src="logos/emblema_01.png" alt="">Juveniles</h3>
+      <p>Cada club tiene su propio equipo U21 y U18, con una subvención de cantera cada temporada (más alta cuanto más pequeño es el club). Los juveniles juegan su propia pirámide de 12 niveles, con un grupo por cada liga absoluta, entre semana para que los jóvenes también puedan jugar con el primer equipo el fin de semana.</p>
+      <div id="juv"></div></div>
+  </section>
+
+  <section class="caja comps" id="rules">
+    <h2>Dinero y reglas</h2>
+    <div class="tarjetas">
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_01.png" alt="">Derechos de TV</h3>
+        <p>Todos los clubs de un nivel cobran lo mismo de TV, y cada nivel cobra la mitad que el de arriba.</p>
+        <table class="tniv"><thead><tr><th>Nivel</th><th>Por club</th></tr></thead><tbody><tr><td>T1 · Immortal</td><td>250 M€</td></tr><tr><td>T2 · Titan</td><td>125 M€</td></tr><tr><td>T3 · Legend</td><td>62,5 M€</td></tr><tr><td>T4 · Hero</td><td>31,3 M€</td></tr><tr><td>T5 · Valiant</td><td>15,6 M€</td></tr><tr><td>T6 · Vanguard</td><td>7,8 M€</td></tr><tr><td>T7 · Crown D1</td><td>3,9 M€</td></tr><tr><td>T8 · Crown D2</td><td>1,95 M€</td></tr><tr><td>T9 · Regional D1</td><td>980 mil €</td></tr><tr><td>T10 · Regional D2</td><td>490 mil €</td></tr><tr><td>T11 · Local D1</td><td>245 mil €</td></tr><tr><td>T12 · Local D2</td><td>122 mil €</td></tr></tbody></table>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_04.png" alt="">Premios</h3>
+        <p>Según la posición final en liga.</p>
+        <ul>
+          <li>Niveles 1–6: el 10% del dinero de TV se reparte por posición, así que el campeón se lleva más y un club de mitad de tabla recupera su dinero de TV.</li>
+          <li>Niveles 7–12: un extra además del dinero de TV. El campeón cobra otra vez entre el 50% (nivel 7) y el 100% (nivel 12) de su TV, 1/20 menos por cada puesto por debajo.</li>
+          <li>Subir siempre compensa: un campeón gana menos que un club medio del nivel de arriba.</li>
+          <li>Sin ayudas al descenso.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_07.png" alt="">Salarios y fichajes</h3>
+        <ul>
+          <li>Niveles 1–6: los salarios tienen un tope según los ingresos, como en la League One y la League Two. Niveles 7–12: sin control salarial.</li>
+          <li>Dos ventanas de fichajes en todos los niveles: verano (de julio a septiembre) e invierno (enero).</li>
+          <li>Sin permisos de trabajo ni límite de extranjeros.</li>
+        </ul>
+      </div>
+      <div class="tarjeta">
+        <h3><img src="logos/emblema_10.png" alt="">En el campo</h3>
+        <ul>
+          <li>Liga: cinco cambios en tres ventanas con 11 suplentes. Copas: cinco con 12 suplentes.</li>
+          <li>Las tarjetas de copa se quedan en su copa. En liga, las amarillas suspenden a las 5, 10, 15…; en la Olympus Cup a las 2, 4, 6…; en las copas de club a las 4, 6, 8…</li>
+          <li>Tecnología de línea de gol y VAR en todas las competiciones.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="caja texto" id="download">
+    <h2>Descarga e instalación</h2>
+    <p>La GOL 1.0 viene en un zip con la base de datos, el fichero de nombres, los gráficos y estas instrucciones. Descárgala desde FM Site: <span class="pronto">enlace disponible con la publicación</span>.</p>
+    <ol class="pasos">
+      <li><b>Base de datos.</b> Copia <code>GOL_V1_0.fmf</code> en <code>Documents\Sports Interactive\Football Manager 27\editor data\</code> (crea la carpeta <code>editor data</code> si no existe).</li>
+      <li><b>Nombres (obligatorio).</b> Copia <code>wsl.lnc</code> en <code>&lt;carpeta de FM27&gt;\shared\data\database\db\2700\lnc\all\</code>. En Steam: clic derecho en Football Manager 27 › Administrar › Ver archivos locales. Sin este fichero las competiciones y los estadios creados se quedan sin nombre.</li>
+      <li><b>Gráficos.</b> Copia las carpetas <code>GOL</code> y <code>GOL_escudos</code> en <code>Documents\Sports Interactive\Football Manager 27\graphics\</code> y después vacía la caché y recarga la apariencia en Preferencias. No incluye los escudos de los clubs reales: descarga el megapack TCM27 de <a href="https://www.tcmlogos.com/">TCMLogos.com</a>.</li>
+      <li><b>Partida nueva.</b> Empieza una carrera nueva, elige <code>GOL_V1_0</code> en la selección de base de datos y marca <b>Andorra</b> como nación jugable: ahí están todas las ligas de la GOL. Carga tantos niveles como quieras.</li>
+    </ol>
+  </section>
+
+  <section class="caja texto" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <div class="faq">
+      <details><summary>¿Por qué tarda tanto en empezar y en procesar cada día?</summary>
+        <p>La GOL es una base de datos enorme: 511 ligas y 10.220 clubs, más sus equipos U21 y U18. Empezar una partida nueva lleva mucho tiempo, y procesar cada día también. Es lo normal: el juego funciona bien, solo necesita tiempo.</p></details>
+      <details><summary>¿Tengo que cargar los 12 niveles?</summary>
+        <p>No. Carga los que quieras. Las ligas que no cargues siguen existiendo y sus clubs siguen jugando las copas.</p></details>
+      <details><summary>¿Por qué elijo Andorra?</summary>
+        <p>Todas las ligas de la GOL están montadas en Andorra, así que es la nación que hay que elegir al empezar una carrera nueva.</p></details>
+      <details><summary>¿Dónde están los filiales?</summary>
+        <p>Siguen en el juego con sus jugadores, pero fuera de la pirámide: cada plaza es para un club distinto, para que quepan el máximo de clubs posible.</p></details>
+      <details><summary>¿Qué ha pasado con las ligas reales y las copas continentales?</summary>
+        <p>Se quitan todas las competiciones de clubs de FM27 (ligas y copas nacionales, copas continentales, el Mundial de Clubes). El fútbol de selecciones se queda: Mundial, Eurocopa, Copa América, Copa de África, Copa de Asia, Nations League y los torneos juveniles. Las competiciones femeninas se quitan para que el juego vaya más ligero.</p></details>
+      <details><summary>¿Qué son los clubs “Creado” y “Añadido”?</summary>
+        <p>Cuando a un país se le acaban los clubs de FM27, la GOL rellena el hueco: 30 clubs reales que no están en el juego (“Añadido”) y 741 clubs nuevos (“Creado”), cada uno con su nombre, escudo, equipaciones y estadio.</p></details>
+      <details><summary>¿Cómo la desinstalo?</summary>
+        <p>Borra <code>GOL_V1_0.fmf</code>, <code>wsl.lnc</code> y las carpetas de gráficos <code>GOL</code> y <code>GOL_escudos</code>. Quita <code>wsl.lnc</code> y la carpeta <code>GOL</code> antes de jugar una partida normal de FM27: también cambian el nombre y el escudo de la primera división de Andorra y las banderas de las naciones.</p></details>
+      <details><summary>He encontrado un error. ¿Dónde lo cuento?</summary>
+        <p>En los comentarios del hilo de la GOL en FM Site. Todos los avisos ayudan.</p></details>
+    </div>
+  </section>
+
+  <section class="caja creditos">
+    <h2>Créditos</h2>
+    <p>Escudos de los clubs creados: símbolos de <a href="https://game-icons.net">game-icons.net</a> (CC BY 3.0) de andymeneely, badges, carl-olsen, caro-asercion, cathelineau, delapouite, lorc, pierre-leducq, rihlsul, sbed, skoll, sparker y varios autores. Fuentes con licencia SIL Open Font License: Alfa Slab One, Bungee, Cinzel, Graduate, Kaushan Script, Noto Kufi Arabic, Noto Serif, Oswald.</p>
+    <p>Escudos de los clubs reales: megapack TCM27 de <a href="https://www.tcmlogos.com/">TCMLogos.com</a>, mostrados aquí con su permiso y reducidos solo para esta web. <a href="https://www.tcmlogos.com/">TCMLogos.com</a> es el único sitio donde descargar el megapack. Cinco escudos que no están en el megapack vienen de Wikipedia; no tenemos sus derechos. Los escudos de los clubs son marcas registradas y/o tienen copyright de sus respectivos clubs.</p>
+    <p>Los nombres de los clubs siguen el Real Names Fix de FM27.</p>
+  </section>
+</div></main>
+<a class="arriba" id="arriba" href="#pyramid" hidden>↑ Pirámide</a>
+
+<script src="app.js"></script>
+</body>
+</html>
